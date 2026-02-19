@@ -1,0 +1,26 @@
+{
+    "UserSiteLimit": {
+        "MenuTitle": "User Site Limits",
+        "PageDescription": "Set the maximum number of websites each user can be assigned to. The global default is currently %s websites per user.",
+        "PageDescriptionUnlimited": "Set the maximum number of websites each user can be assigned to. The global default is currently unlimited.",
+        "DefaultSiteLimit": "Default site limit per user",
+        "DefaultSiteLimitDescription": "Maximum number of websites a non-superadmin user can be assigned to. Set to 0 for unlimited. Individual limits can be overridden per user below.",
+        "Username": "Username",
+        "Email": "Email",
+        "CurrentSiteCount": "Current Sites",
+        "EffectiveLimit": "Effective Limit",
+        "CustomLimit": "Per-user Limit",
+        "Action": "Update",
+        "Save": "Save",
+        "UsingDefault": "Using default",
+        "Unlimited": "Unlimited",
+        "LimitInputHint": "Enter -1 to use the global default, 0 for unlimited, or a positive number for a specific limit.",
+        "LimitHint": "Set -1 to use the global default, 0 for unlimited, or a positive number for a specific per-user limit. Changes take effect immediately.",
+        "LimitSaved": "Limit updated for user \"%s\".",
+        "LimitExceeded": "Cannot grant access: user \"%s\" would exceed their site limit of %s (currently assigned to %s sites).",
+        "InvalidLimit": "Limit must be -1 (global default), 0 (unlimited), or a positive integer.",
+        "InvalidDefaultLimit": "Default limit must be 0 (unlimited) or a positive integer.",
+        "NoUsers": "No non-superadmin users found.",
+        "UnexpectedError": "An unexpected error occurred. Please check the server logs for details."
+    }
+}

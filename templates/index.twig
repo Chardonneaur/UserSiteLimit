@@ -1,0 +1,89 @@
+{% extends 'admin.twig' %}
+
+{% block content %}
+<div id="userSiteLimitPage">
+
+    {% if notification %}
+        <div class="alert alert-{{ notification.type == 'success' ? 'success' : 'danger' }}"
+             style="margin-bottom:16px;">
+            {{ notification.message }}
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <div class="card-content">
+            <h2>{{ 'UserSiteLimit_MenuTitle'|translate }}</h2>
+
+            <p>
+                {% if defaultLimit == 0 %}
+                    {{ 'UserSiteLimit_PageDescriptionUnlimited'|translate }}
+                {% else %}
+                    {{ 'UserSiteLimit_PageDescription'|translate(defaultLimit) }}
+                {% endif %}
+            </p>
+
+            <p class="description">{{ 'UserSiteLimit_LimitHint'|translate }}</p>
+
+            <table class="dataTable">
+                <thead>
+                    <tr>
+                        <th>{{ 'UserSiteLimit_Username'|translate }}</th>
+                        <th>{{ 'UserSiteLimit_Email'|translate }}</th>
+                        <th>{{ 'UserSiteLimit_CurrentSiteCount'|translate }}</th>
+                        <th>{{ 'UserSiteLimit_EffectiveLimit'|translate }}</th>
+                        <th>{{ 'UserSiteLimit_CustomLimit'|translate }}</th>
+                        <th>{{ 'UserSiteLimit_Action'|translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in usersWithLimits %}
+                    <tr>
+                        <td><strong>{{ user.login }}</strong></td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.current_count }}</td>
+                        <td>
+                            {% if user.effective_limit == 0 %}
+                                {{ 'UserSiteLimit_Unlimited'|translate }}
+                            {% else %}
+                                {{ user.effective_limit }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user.configured_limit == -1 %}
+                                <em>{{ 'UserSiteLimit_UsingDefault'|translate }}</em>
+                            {% elseif user.configured_limit == 0 %}
+                                {{ 'UserSiteLimit_Unlimited'|translate }}
+                            {% else %}
+                                {{ user.configured_limit }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post"
+                                  action="{{ linkTo({'action': 'index', 'module': 'UserSiteLimit'}) }}"
+                                  style="display:inline-flex; gap:6px; align-items:center;">
+                                <input type="hidden" name="nonce" value="{{ nonce }}">
+                                <input type="hidden" name="userLogin" value="{{ user.login }}">
+                                <input type="number"
+                                       name="siteLimit"
+                                       value="{{ user.configured_limit }}"
+                                       min="-1"
+                                       style="width:80px; padding:4px 6px;"
+                                       title="{{ 'UserSiteLimit_LimitInputHint'|translate }}">
+                                <button type="submit" class="btn btn-sm">
+                                    {{ 'UserSiteLimit_Save'|translate }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">{{ 'UserSiteLimit_NoUsers'|translate }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
